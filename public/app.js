@@ -1,7 +1,22 @@
 const params = new URLSearchParams(location.search);
-const table = Number(params.get("table"));
-const validTable = Number.isInteger(table) && table >= 1 && table <= 20;
-document.getElementById("tableLabel").textContent = validTable ? "โต๊ะ " + table : "กรุณาสแกน QR โต๊ะ";
+let table = Number(params.get("table"));
+let validTable = Number.isInteger(table) && table >= 1 && table <= 20;
+const tableLabel = document.getElementById("tableLabel");
+if (validTable) {
+  tableLabel.textContent = "โต๊ะ " + table;
+} else {
+  tableLabel.innerHTML = '<label for="tableSelect" class="sr-only">เลือกโต๊ะ</label><select id="tableSelect" aria-label="เลือกโต๊ะสำหรับสั่งอาหาร">' +
+    '<option value="">เลือกโต๊ะ 1–20</option>' +
+    Array.from({length:20},(_,i)=>'<option value="'+(i+1)+'">โต๊ะ '+(i+1)+'</option>').join('') +
+    '</select>';
+  document.getElementById("tableSelect").addEventListener("change", e => {
+    const selected = Number(e.target.value);
+    validTable = Number.isInteger(selected) && selected >= 1 && selected <= 20;
+    table = selected;
+    tableLabel.textContent = validTable ? "โต๊ะ " + table : "เลือกโต๊ะ";
+    renderCart();
+  });
+}
 const cart = new Map();
 let menu = [];
 const money = n => "฿" + Number(n).toLocaleString("th-TH");
