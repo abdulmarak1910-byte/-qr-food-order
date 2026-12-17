@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101010"><title>เมนูสั่งอาหาร</title><link rel="stylesheet" href="/styles.css"></head>
+<body><header class="topbar"><div class="brand">QR <span>FOOD</span></div><div class="table-pill" id="tableLabel">โต๊ะ —</div></header>
+<main class="customer">
+  <section class="hero"><p class="eyebrow">ORDER AT YOUR TABLE</p><h1>เมนูอาหาร</h1><p>เลือกเมนูที่ต้องการ แล้วกดยืนยันรายการ</p></section>
+  <div id="menu" class="menu-grid"><p>กำลังโหลดเมนู...</p></div>
+  <section class="cart-panel"><div class="cart-head"><h2>รายการที่เลือก</h2><span id="cartCount">0 รายการ</span></div><div id="cartItems" class="cart-items"><p class="muted">ยังไม่มีรายการอาหาร</p></div>
+    <label for="orderNote">หมายเหตุถึงครัว (ถ้ามี)</label><textarea id="orderNote" rows="2" maxlength="300" placeholder="เช่น ไม่ใส่ผัก เผ็ดน้อย"></textarea>
+    <div class="cart-total"><span>จำนวนรวม</span><strong id="total">฿0</strong></div><button id="submitOrder" class="btn btn-primary" disabled>ยืนยันสั่งอาหาร</button><p id="message" class="message" role="status"></p>
+  </section>
+</main><script src="/app.js"></script></body></html>
