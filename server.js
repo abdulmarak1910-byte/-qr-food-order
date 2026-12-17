@@ -24,14 +24,16 @@ const menu = [
     "name": "ชุดหม้อไฟต้มยำรวมมิตร",
     "price": 189,
     "category": "เมนูแนะนำ",
-    "description": "เลือกเนื้อวัว / อาหารทะเล / หมู / ไก่"
+    "description": "เลือกเนื้อวัว / อาหารทะเล / หมู / ไก่",
+    "options": [{"label":"เนื้อวัว","price":189},{"label":"อาหารทะเล","price":189},{"label":"หมู","price":189},{"label":"ไก่","price":189}]
   },
   {
     "id": "rl2",
     "name": "ชุดใหญ่หม้อไฟต้มยำ",
     "price": 499,
     "category": "เมนูแนะนำ",
-    "description": "เลือกเนื้อวัว / อาหารทะเล / หมู / ไก่"
+    "description": "เลือกเนื้อวัว / อาหารทะเล / หมู / ไก่",
+    "options": [{"label":"เนื้อวัว","price":499},{"label":"อาหารทะเล","price":499},{"label":"หมู","price":499},{"label":"ไก่","price":499}]
   },
   {
     "id": "rl3",
@@ -199,14 +201,16 @@ const menu = [
     "name": "ต้มยำรวมเนื้อสัตว์และอาหารทะเล",
     "price": 200,
     "category": "ต้มยำและแกง",
-    "description": "เลือกน้ำใส / น้ำข้น"
+    "description": "เลือกน้ำใส / น้ำข้น",
+    "options": [{"label":"น้ำใส","price":200},{"label":"น้ำข้น","price":200}]
   },
   {
     "id": "rl27",
     "name": "ต้มยำกุ้ง",
     "price": 200,
     "category": "ต้มยำและแกง",
-    "description": "เลือกน้ำใส / น้ำข้น"
+    "description": "เลือกน้ำใส / น้ำข้น",
+    "options": [{"label":"น้ำใส","price":200},{"label":"น้ำข้น","price":200}]
   },
   {
     "id": "rl28",
@@ -416,7 +420,8 @@ const menu = [
     "name": "ผัดผักกระเทียมใส่ไข่ (ราคาเริ่มต้น)",
     "price": 80,
     "category": "อาหารจานเดียว",
-    "description": "ต้นฉบับระบุ 80 / 100 บาท"
+    "description": "เลือกขนาดและราคา",
+    "options": [{"label":"ราคา 80 บาท","price":80},{"label":"ราคา 100 บาท","price":100}]
   },
   {
     "id": "rl58",
@@ -479,7 +484,8 @@ const menu = [
     "name": "ผัดมาม่า (ราคาเริ่มต้น)",
     "price": 60,
     "category": "อาหารจานเดียว",
-    "description": "ต้นฉบับระบุ 60 / 80 / 100 บาท"
+    "description": "เลือกขนาดและราคา",
+    "options": [{"label":"ราคา 60 บาท","price":60},{"label":"ราคา 80 บาท","price":80},{"label":"ราคา 100 บาท","price":100}]
   },
   {
     "id": "rl67",
@@ -647,7 +653,8 @@ const menu = [
     "name": "ยำมะม่วงกุ้งแห้ง (ราคาเริ่มต้น)",
     "price": 80,
     "category": "ส้มตำ",
-    "description": "ต้นฉบับระบุ 80 / 100 บาท"
+    "description": "เลือกขนาดและราคา",
+    "options": [{"label":"ราคา 80 บาท","price":80},{"label":"ราคา 100 บาท","price":100}]
   },
   {
     "id": "rl91",
@@ -787,7 +794,8 @@ const menu = [
     "name": "ยำเกี๊ยวลวกน้ำยำแซ่บ (ราคาเริ่มต้น)",
     "price": 200,
     "category": "ยำ",
-    "description": "ต้นฉบับระบุ 200 / 250 บาท"
+    "description": "เลือกขนาดและราคา",
+    "options": [{"label":"ราคา 200 บาท","price":200},{"label":"ราคา 250 บาท","price":250}]
   },
   {
     "id": "rl111",
@@ -1122,8 +1130,18 @@ function cleanOrder(input) {
     const product = menu.find(m => m.id === item.id);
     const qty = Number(item.qty);
     if (!product || !Number.isInteger(qty) || qty < 1 || qty > 20) throw new Error("รายการอาหารไม่ถูกต้อง");
-    if (product.price == null) throw new Error("เมนูนี้ต้องสอบถามราคากับพนักงานก่อน");
-    return { id: product.id, name: product.name, price: product.price, qty };
+    let selectedOption = null;
+    let price = product.price;
+    if (Array.isArray(product.options) && product.options.length) {
+      const optionIndex = Number(item.optionIndex);
+      if (!Number.isInteger(optionIndex) || optionIndex < 0 || optionIndex >= product.options.length) throw new Error("กรุณาเลือกตัวเลือกและราคาของ " + product.name);
+      selectedOption = product.options[optionIndex];
+      price = Number(selectedOption.price);
+      if (!Number.isFinite(price) || price < 0) throw new Error("ราคาตัวเลือกไม่ถูกต้อง");
+    } else if (item.optionIndex !== undefined && item.optionIndex !== null) {
+      throw new Error("ตัวเลือกเมนูไม่ถูกต้อง");
+    }
+    return { id: product.id, name: product.name, option: selectedOption?.label || "", price: price == null ? null : price, pricePending: price == null, qty };
   });
   const note = String(input.note || "").trim().slice(0, 300);
   return { table, items, note };
@@ -1170,6 +1188,32 @@ app.post("/api/admin/login", (req, res) => {
   res.json({ ok: true, token });
 });
 app.get("/api/admin/orders", requireAdmin, async (req, res) => res.json(await allOrders()));
+app.patch("/api/admin/orders/:id/confirm-price", requireAdmin, async (req, res) => {
+  const itemIndex = Number(req.body.itemIndex);
+  const price = Number(req.body.price);
+  if (!Number.isInteger(itemIndex) || itemIndex < 0 || !Number.isFinite(price) || price <= 0 || price > 1000000) {
+    return res.status(400).json({ error: "กรุณาระบุราคาที่ถูกต้อง" });
+  }
+  let order;
+  if (pool) {
+    const found = await pool.query("SELECT items FROM orders WHERE id=$1", [req.params.id]);
+    if (!found.rowCount) return res.status(404).json({ error: "ไม่พบออเดอร์" });
+    const items = found.rows[0].items;
+    if (!items[itemIndex] || !items[itemIndex].pricePending) return res.status(400).json({ error: "รายการนี้ไม่ได้รอยืนยันราคา" });
+    items[itemIndex].price = price;
+    items[itemIndex].pricePending = false;
+    const saved = await pool.query("UPDATE orders SET items=$1 WHERE id=$2 RETURNING id", [JSON.stringify(items), req.params.id]);
+    order = saved.rows[0];
+  } else {
+    order = memoryOrders.find(o => String(o.id) === String(req.params.id));
+    if (!order) return res.status(404).json({ error: "ไม่พบออเดอร์" });
+    if (!order.items[itemIndex] || !order.items[itemIndex].pricePending) return res.status(400).json({ error: "รายการนี้ไม่ได้รอยืนยันราคา" });
+    order.items[itemIndex].price = price;
+    order.items[itemIndex].pricePending = false;
+  }
+  io.emit("orders:update", await allOrders());
+  res.json({ ok: true });
+});
 app.patch("/api/admin/orders/:id", requireAdmin, async (req, res) => {
   const status = req.body.status;
   if (!["new", "preparing", "done"].includes(status)) return res.status(400).json({ error: "สถานะไม่ถูกต้อง" });
