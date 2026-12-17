@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101010"><title>หลังร้าน | QR Food</title><link rel="stylesheet" href="/styles.css"></head>
+<body><header class="topbar"><div class="brand">QR <span>FOOD</span> <small>MANAGER</small></div><a class="admin-link" href="/">หน้าลูกค้า</a></header>
+<main class="admin">
+  <section id="loginPanel" class="login-panel"><p class="eyebrow">STAFF ACCESS</p><h1>ระบบจัดการออเดอร์</h1><p class="muted">เข้าสู่ระบบเพื่อดูรายการอาหารจากทุกโต๊ะ</p><form id="loginForm"><label for="password">รหัสผ่านผู้ดูแล</label><input id="password" type="password" autocomplete="current-password" required><button class="btn btn-primary">เข้าสู่ระบบ</button><p id="loginMessage" class="message"></p></form></section>
+  <section id="dashboard" hidden><div class="dashboard-head"><div><p class="eyebrow">LIVE ORDERS</p><h1>รายการสั่งอาหาร</h1></div><button id="logout" class="btn btn-outline">ออกจากระบบ</button></div><div id="orders" class="orders-grid"><p class="muted">กำลังโหลด...</p></div></section>
+</main><script src="/socket.io/socket.io.js"></script><script src="/admin.js"></script></body></html>
