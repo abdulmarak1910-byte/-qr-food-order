@@ -3,6 +3,7 @@ const http = require("http");
 const { Server } = require("socket.io");
 const { Pool } = require("pg");
 const crypto = require("crypto");
+const compression = require("compression");
 const path = require("path");
 
 const app = express();
@@ -12,11 +13,16 @@ const PORT = process.env.PORT || 3000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 const pool = process.env.DATABASE_URL ? new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: process.env.DATABASE_URL.includes("localhost") ? false : { rejectUnauthorized: false }
+  ssl: process.env.DATABASE_URL.includes("localhost") ? false : { rejectUnauthorized: false },
+  max: 5,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 10000,
+  keepAlive: true
 }) : null;
 
 app.use(express.json({ limit: "30kb" }));
-app.use(express.static(path.join(__dirname, "public")));
+app.use(compression());
+app.use(express.static(path.join(__dirname, "public"), { maxAge: "5m", etag: true }));
 
 const menu = [
   {
@@ -1159,7 +1165,10 @@ function requireAdmin(req, res, next) {
   next();
 }
 
-app.get("/api/menu", (req, res) => res.json(menu));
+app.get("/api/menu", (req, res) => {
+  res.set("Cache-Control", "public, max-age=60, stale-while-revalidate=300");
+  res.json(menu);
+});
 app.post("/api/orders", async (req, res) => {
   try {
     const order = cleanOrder(req.body);
