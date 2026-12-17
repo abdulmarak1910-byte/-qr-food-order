@@ -1122,7 +1122,7 @@ function cleanOrder(input) {
     const product = menu.find(m => m.id === item.id);
     const qty = Number(item.qty);
     if (!product || !Number.isInteger(qty) || qty < 1 || qty > 20) throw new Error("รายการอาหารไม่ถูกต้อง");
-    if (product.price == null) throw new Error("此菜品价格需先向店员确认");
+    if (product.price == null) throw new Error("เมนูนี้ต้องสอบถามราคากับพนักงานก่อน");
     return { id: product.id, name: product.name, price: product.price, qty };
   });
   const note = String(input.note || "").trim().slice(0, 300);
