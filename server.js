@@ -19,13 +19,1084 @@ app.use(express.json({ limit: "30kb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
 const menu = [
-  { id: "m1", name: "ข้าวกะเพราไก่", price: 65, category: "อาหารจานเดียว", description: "ผัดกะเพราหอม ๆ" },
-  { id: "m2", name: "ข้าวกะเพราหมู", price: 65, category: "อาหารจานเดียว", description: "เลือกความเผ็ดได้" },
-  { id: "m3", name: "ข้าวผัด", price: 60, category: "อาหารจานเดียว", description: "ข้าวผัดไข่" },
-  { id: "m4", name: "ไข่เจียว", price: 40, category: "กับข้าว", description: "ไข่เจียวร้อน ๆ" },
-  { id: "m5", name: "เฟรนช์ฟรายส์", price: 79, category: "ของทานเล่น", description: "ทอดกรอบ" },
-  { id: "m6", name: "น้ำเปล่า", price: 15, category: "เครื่องดื่ม", description: "ขวด" },
-  { id: "m7", name: "น้ำอัดลม", price: 25, category: "เครื่องดื่ม", description: "เย็นสดชื่น" }
+  {
+    "id": "rl1",
+    "name": "ชุดหม้อไฟต้มยำรวมมิตร",
+    "price": 189,
+    "category": "เมนูแนะนำ",
+    "description": "เลือกเนื้อวัว / อาหารทะเล / หมู / ไก่"
+  },
+  {
+    "id": "rl2",
+    "name": "ชุดใหญ่หม้อไฟต้มยำ",
+    "price": 499,
+    "category": "เมนูแนะนำ",
+    "description": "เลือกเนื้อวัว / อาหารทะเล / หมู / ไก่"
+  },
+  {
+    "id": "rl3",
+    "name": "หมูสามชั้น",
+    "price": 100,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl4",
+    "name": "เห็ดหอม (จาน)",
+    "price": 150,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl5",
+    "name": "ถั่วงอก",
+    "price": 15,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl6",
+    "name": "หมู (จาน)",
+    "price": 100,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl7",
+    "name": "ไก่ (จาน)",
+    "price": 100,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl8",
+    "name": "ไส้กรอก (จาน)",
+    "price": 100,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl9",
+    "name": "เส้นซินปอไฟพร้อมซอสถั่วเหลือง (จาน)",
+    "price": 150,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl10",
+    "name": "เนื้อวัว หมู ไก่ และอาหารทะเลรวม (จาน)",
+    "price": 200,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl11",
+    "name": "ผักรวม",
+    "price": 100,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl12",
+    "name": "วุ้นเส้น (จาน)",
+    "price": 50,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl13",
+    "name": "บะหมี่กึ่งสำเร็จรูป",
+    "price": 30,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl14",
+    "name": "ขนมจีน",
+    "price": 40,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl15",
+    "name": "วุ้นเส้นลวก",
+    "price": 20,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl16",
+    "name": "ไข่ดาว",
+    "price": 20,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl17",
+    "name": "ไข่เจียว",
+    "price": 30,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl18",
+    "name": "ข้าวสวย",
+    "price": 20,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl19",
+    "name": "ข้าวเหนียว",
+    "price": 20,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl20",
+    "name": "มะม่วงพร้อมพริกเกลือ",
+    "price": 60,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl21",
+    "name": "มะนาวหั่นชิ้น",
+    "price": 60,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl22",
+    "name": "มะเขือเทศหั่น",
+    "price": 30,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl23",
+    "name": "แคบหมู",
+    "price": 30,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl24",
+    "name": "ไข่ต้ม (ฟอง)",
+    "price": 20,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl25",
+    "name": "ไข่ดิบ (ฟอง)",
+    "price": 20,
+    "category": "เครื่องเคียง",
+    "description": ""
+  },
+  {
+    "id": "rl26",
+    "name": "ต้มยำรวมเนื้อสัตว์และอาหารทะเล",
+    "price": 200,
+    "category": "ต้มยำและแกง",
+    "description": "เลือกน้ำใส / น้ำข้น"
+  },
+  {
+    "id": "rl27",
+    "name": "ต้มยำกุ้ง",
+    "price": 200,
+    "category": "ต้มยำและแกง",
+    "description": "เลือกน้ำใส / น้ำข้น"
+  },
+  {
+    "id": "rl28",
+    "name": "ต้มแซ่บหมูและเนื้อนุ่ม",
+    "price": 200,
+    "category": "ต้มยำและแกง",
+    "description": ""
+  },
+  {
+    "id": "rl29",
+    "name": "ซุปเนื้ออิกันรสขม",
+    "price": null,
+    "category": "ต้มยำและแกง",
+    "description": "ราคาตามขนาด"
+  },
+  {
+    "id": "rl30",
+    "name": "ต้มแซ่บกระดูกหมู",
+    "price": 200,
+    "category": "ต้มยำและแกง",
+    "description": ""
+  },
+  {
+    "id": "rl31",
+    "name": "ต้มแซ่บรสเปรี้ยวเผ็ด",
+    "price": 179,
+    "category": "ต้มยำและแกง",
+    "description": ""
+  },
+  {
+    "id": "rl32",
+    "name": "ต้มข่ากุ้ง",
+    "price": 200,
+    "category": "ต้มยำและแกง",
+    "description": ""
+  },
+  {
+    "id": "rl33",
+    "name": "ต้มข่าไก่",
+    "price": 179,
+    "category": "ต้มยำและแกง",
+    "description": ""
+  },
+  {
+    "id": "rl34",
+    "name": "แกงเขียวหวานไก่",
+    "price": 179,
+    "category": "ต้มยำและแกง",
+    "description": ""
+  },
+  {
+    "id": "rl35",
+    "name": "แกงเขียวหวานหมู",
+    "price": 179,
+    "category": "ต้มยำและแกง",
+    "description": ""
+  },
+  {
+    "id": "rl36",
+    "name": "แกงเขียวหวานเนื้อ",
+    "price": 179,
+    "category": "ต้มยำและแกง",
+    "description": ""
+  },
+  {
+    "id": "rl37",
+    "name": "แกงจืดวุ้นเส้นหมูสับ",
+    "price": 169,
+    "category": "ต้มยำและแกง",
+    "description": ""
+  },
+  {
+    "id": "rl38",
+    "name": "แกงจืดเต้าหู้หมูสับ",
+    "price": 169,
+    "category": "ต้มยำและแกง",
+    "description": ""
+  },
+  {
+    "id": "rl39",
+    "name": "ข้าวผัดทะเล (เล็ก)",
+    "price": 80,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl40",
+    "name": "ข้าวผัดทะเล (ใหญ่)",
+    "price": 100,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl41",
+    "name": "ข้าวผัดเนื้อ",
+    "price": 100,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl42",
+    "name": "ข้าวผัดหมู",
+    "price": 80,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl43",
+    "name": "ข้าวผัดไก่",
+    "price": 80,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl44",
+    "name": "ข้าวผัดไข่",
+    "price": 80,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl45",
+    "name": "ผัดกะเพรารวมมิตรทะเลและเนื้อสัตว์",
+    "price": 100,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl46",
+    "name": "ผัดกะเพราทะเล",
+    "price": 100,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl47",
+    "name": "ผัดกะเพราเนื้อ",
+    "price": 100,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl48",
+    "name": "ผัดกะเพราไก่",
+    "price": 80,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl49",
+    "name": "ผัดกะเพราเครื่องในไก่",
+    "price": 80,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl50",
+    "name": "ผัดกะเพราหมูสามชั้น",
+    "price": 100,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl51",
+    "name": "ผัดกะเพรากุ้ง",
+    "price": 100,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl52",
+    "name": "ผัดกะเพราปลาหมึก",
+    "price": 100,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl53",
+    "name": "ผัดกะเพราหอยลาย",
+    "price": 100,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl54",
+    "name": "ผัดกะเพราไก่ (รายการที่ 2)",
+    "price": 80,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl55",
+    "name": "ข้าวหมูกระเทียม (ราคา 80)",
+    "price": 80,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl56",
+    "name": "ผัดผักรวมใส่หมู",
+    "price": 80,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl57",
+    "name": "ผัดผักกระเทียมใส่ไข่ (ราคาเริ่มต้น)",
+    "price": 80,
+    "category": "อาหารจานเดียว",
+    "description": "ต้นฉบับระบุ 80 / 100 บาท"
+  },
+  {
+    "id": "rl58",
+    "name": "ผัดทะเลพริกแกง",
+    "price": 100,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl59",
+    "name": "ไข่ผัดน้ำมันหอย",
+    "price": 100,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl60",
+    "name": "ข้าวไข่เจียวหมูสับ",
+    "price": 80,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl61",
+    "name": "ข้าวไข่ดาว 2 ฟอง",
+    "price": 80,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl62",
+    "name": "ข้าวต้มหมู / ไก่",
+    "price": 60,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl63",
+    "name": "ข้าวต้มกุ้ง / ปลาหมึก",
+    "price": 80,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl64",
+    "name": "ต้มจืดหมู / ไก่",
+    "price": 60,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl65",
+    "name": "ต้มยำทะเล",
+    "price": 100,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl66",
+    "name": "ผัดมาม่า (ราคาเริ่มต้น)",
+    "price": 60,
+    "category": "อาหารจานเดียว",
+    "description": "ต้นฉบับระบุ 60 / 80 / 100 บาท"
+  },
+  {
+    "id": "rl67",
+    "name": "มาม่าต้มยำรวมเครื่อง",
+    "price": 100,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl68",
+    "name": "มาม่าต้มยำสูตรดั้งเดิม",
+    "price": 80,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl69",
+    "name": "ผัดผักบุ้งกระเทียมพริก",
+    "price": 60,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl70",
+    "name": "ผัดกุ้งพริกแกง",
+    "price": 100,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl71",
+    "name": "ผัดไก่พริกแกง",
+    "price": 80,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl72",
+    "name": "ผัดหมูพริกแกง",
+    "price": 100,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl73",
+    "name": "ผัดเนื้อพริกแกง",
+    "price": 100,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl74",
+    "name": "ข้าวไก่กระเทียม",
+    "price": 100,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl75",
+    "name": "ข้าวหมูกระเทียม (ราคา 120)",
+    "price": 120,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl76",
+    "name": "ผัดไก่น้ำมันหอย",
+    "price": 150,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl77",
+    "name": "ผัดผักบุ้ง (ไม่รวมข้าว)",
+    "price": 120,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl78",
+    "name": "ผัดผักบุ้งน้ำมันหอย (ไม่รวมข้าว)",
+    "price": 120,
+    "category": "อาหารจานเดียว",
+    "description": ""
+  },
+  {
+    "id": "rl79",
+    "name": "ส้มตำไทย (ราคา 70)",
+    "price": 70,
+    "category": "ส้มตำ",
+    "description": ""
+  },
+  {
+    "id": "rl80",
+    "name": "ส้มตำไทย (ราคา 80)",
+    "price": 80,
+    "category": "ส้มตำ",
+    "description": ""
+  },
+  {
+    "id": "rl81",
+    "name": "ตำถั่วฝักยาว",
+    "price": 80,
+    "category": "ส้มตำ",
+    "description": ""
+  },
+  {
+    "id": "rl82",
+    "name": "ส้มตำไข่เค็ม",
+    "price": 150,
+    "category": "ส้มตำ",
+    "description": ""
+  },
+  {
+    "id": "rl83",
+    "name": "ส้มตำกุ้งแห้ง",
+    "price": 169,
+    "category": "ส้มตำ",
+    "description": ""
+  },
+  {
+    "id": "rl84",
+    "name": "ส้มตำปูเค็ม",
+    "price": 169,
+    "category": "ส้มตำ",
+    "description": ""
+  },
+  {
+    "id": "rl85",
+    "name": "ตำแตงไข่เค็ม (ราคา 150)",
+    "price": 150,
+    "category": "ส้มตำ",
+    "description": ""
+  },
+  {
+    "id": "rl86",
+    "name": "ตำแตงไข่เค็ม (ราคา 159)",
+    "price": 159,
+    "category": "ส้มตำ",
+    "description": ""
+  },
+  {
+    "id": "rl87",
+    "name": "ตำข้าวโพดไข่เค็ม",
+    "price": 159,
+    "category": "ส้มตำ",
+    "description": ""
+  },
+  {
+    "id": "rl88",
+    "name": "ตำข้าวโพดไข่เค็มกุ้งแห้ง",
+    "price": 159,
+    "category": "ส้มตำ",
+    "description": ""
+  },
+  {
+    "id": "rl89",
+    "name": "ตำข้าวโพดปูเค็ม",
+    "price": 179,
+    "category": "ส้มตำ",
+    "description": ""
+  },
+  {
+    "id": "rl90",
+    "name": "ยำมะม่วงกุ้งแห้ง (ราคาเริ่มต้น)",
+    "price": 80,
+    "category": "ส้มตำ",
+    "description": "ต้นฉบับระบุ 80 / 100 บาท"
+  },
+  {
+    "id": "rl91",
+    "name": "ยำมะม่วงไข่เค็ม",
+    "price": 129,
+    "category": "ส้มตำ",
+    "description": ""
+  },
+  {
+    "id": "rl92",
+    "name": "ยำมะม่วงปูเค็ม",
+    "price": 250,
+    "category": "ส้มตำ",
+    "description": ""
+  },
+  {
+    "id": "rl93",
+    "name": "ชุดส้มตำรวม",
+    "price": 300,
+    "category": "ส้มตำ",
+    "description": ""
+  },
+  {
+    "id": "rl94",
+    "name": "ชุดส้มตำรวมพิเศษ",
+    "price": 250,
+    "category": "ส้มตำ",
+    "description": ""
+  },
+  {
+    "id": "rl95",
+    "name": "กุ้งแช่น้ำปลารสแซ่บ",
+    "price": 250,
+    "category": "ยำ",
+    "description": ""
+  },
+  {
+    "id": "rl96",
+    "name": "หมูมะนาว",
+    "price": 150,
+    "category": "ยำ",
+    "description": ""
+  },
+  {
+    "id": "rl97",
+    "name": "ยำกุ้งสดรสแซ่บ",
+    "price": 250,
+    "category": "ยำ",
+    "description": ""
+  },
+  {
+    "id": "rl98",
+    "name": "ยำปูม้ากุ้งสด",
+    "price": 179,
+    "category": "ยำ",
+    "description": ""
+  },
+  {
+    "id": "rl99",
+    "name": "ยำหมูยอเวียดนาม",
+    "price": 159,
+    "category": "ยำ",
+    "description": ""
+  },
+  {
+    "id": "rl100",
+    "name": "ยำทะเลรวม (ราคา 179)",
+    "price": 179,
+    "category": "ยำ",
+    "description": ""
+  },
+  {
+    "id": "rl101",
+    "name": "ยำทะเลรวม (ราคา 159)",
+    "price": 159,
+    "category": "ยำ",
+    "description": ""
+  },
+  {
+    "id": "rl102",
+    "name": "ยำวุ้นเส้นหมูสับ",
+    "price": 159,
+    "category": "ยำ",
+    "description": ""
+  },
+  {
+    "id": "rl103",
+    "name": "ยำวุ้นเส้นทะเล",
+    "price": 179,
+    "category": "ยำ",
+    "description": ""
+  },
+  {
+    "id": "rl104",
+    "name": "ยำมาม่าหมูสับ",
+    "price": 159,
+    "category": "ยำ",
+    "description": ""
+  },
+  {
+    "id": "rl105",
+    "name": "ยำมาม่าทะเล",
+    "price": 179,
+    "category": "ยำ",
+    "description": ""
+  },
+  {
+    "id": "rl106",
+    "name": "ยำปลาทูน่ากระป๋อง",
+    "price": 150,
+    "category": "ยำ",
+    "description": ""
+  },
+  {
+    "id": "rl107",
+    "name": "ยำไข่เค็ม",
+    "price": 179,
+    "category": "ยำ",
+    "description": ""
+  },
+  {
+    "id": "rl108",
+    "name": "ยำปูอัดน้ำข้น",
+    "price": 150,
+    "category": "ยำ",
+    "description": ""
+  },
+  {
+    "id": "rl109",
+    "name": "ยำปูอัด",
+    "price": 150,
+    "category": "ยำ",
+    "description": ""
+  },
+  {
+    "id": "rl110",
+    "name": "ยำเกี๊ยวลวกน้ำยำแซ่บ (ราคาเริ่มต้น)",
+    "price": 200,
+    "category": "ยำ",
+    "description": "ต้นฉบับระบุ 200 / 250 บาท"
+  },
+  {
+    "id": "rl111",
+    "name": "ยำปลาแอนโชวี่ตัวเล็ก",
+    "price": 150,
+    "category": "ยำ",
+    "description": ""
+  },
+  {
+    "id": "rl112",
+    "name": "ยำแหนม",
+    "price": 150,
+    "category": "ยำ",
+    "description": ""
+  },
+  {
+    "id": "rl113",
+    "name": "ยำมะม่วงกุ้งสด",
+    "price": 179,
+    "category": "ยำ",
+    "description": ""
+  },
+  {
+    "id": "rl114",
+    "name": "ยำถั่วลิสงทอด",
+    "price": 150,
+    "category": "ยำ",
+    "description": ""
+  },
+  {
+    "id": "rl115",
+    "name": "ยำเอ็นไก่กรอบ",
+    "price": 169,
+    "category": "ยำ",
+    "description": ""
+  },
+  {
+    "id": "rl116",
+    "name": "เนื้อวัวย่าง",
+    "price": 150,
+    "category": "เมนูย่าง",
+    "description": ""
+  },
+  {
+    "id": "rl117",
+    "name": "คอหมูย่าง",
+    "price": 120,
+    "category": "เมนูย่าง",
+    "description": ""
+  },
+  {
+    "id": "rl118",
+    "name": "หมูย่าง",
+    "price": 120,
+    "category": "เมนูย่าง",
+    "description": ""
+  },
+  {
+    "id": "rl119",
+    "name": "ปลาหมึกย่าง",
+    "price": null,
+    "category": "เมนูย่าง",
+    "description": "ราคาตามขนาด"
+  },
+  {
+    "id": "rl120",
+    "name": "ลาบเนื้อ",
+    "price": 159,
+    "category": "ลาบและอาหารอีสาน",
+    "description": ""
+  },
+  {
+    "id": "rl121",
+    "name": "ลาบหมู",
+    "price": 150,
+    "category": "ลาบและอาหารอีสาน",
+    "description": ""
+  },
+  {
+    "id": "rl122",
+    "name": "ลาบเนื้อขมสูตรอิกัน",
+    "price": 159,
+    "category": "ลาบและอาหารอีสาน",
+    "description": ""
+  },
+  {
+    "id": "rl123",
+    "name": "ยำเนื้อย่าง",
+    "price": 159,
+    "category": "ลาบและอาหารอีสาน",
+    "description": ""
+  },
+  {
+    "id": "rl124",
+    "name": "ยำหมูย่าง",
+    "price": 179,
+    "category": "ลาบและอาหารอีสาน",
+    "description": ""
+  },
+  {
+    "id": "rl125",
+    "name": "น้ำตกหมู",
+    "price": 159,
+    "category": "ลาบและอาหารอีสาน",
+    "description": ""
+  },
+  {
+    "id": "rl126",
+    "name": "ยำหมูลวก (สูตร Yum Kai Moo)",
+    "price": 179,
+    "category": "ลาบและอาหารอีสาน",
+    "description": ""
+  },
+  {
+    "id": "rl127",
+    "name": "ยำหมูลวกรสแซ่บ",
+    "price": 179,
+    "category": "ลาบและอาหารอีสาน",
+    "description": ""
+  },
+  {
+    "id": "rl128",
+    "name": "ยำหมูลวกรสแซ่บ (รายการที่ 2)",
+    "price": 179,
+    "category": "ลาบและอาหารอีสาน",
+    "description": ""
+  },
+  {
+    "id": "rl129",
+    "name": "ยำผ้าขี้ริ้วเนื้อ",
+    "price": 159,
+    "category": "ลาบและอาหารอีสาน",
+    "description": ""
+  },
+  {
+    "id": "rl130",
+    "name": "เอ็นไก่ทอด",
+    "price": 120,
+    "category": "เมนูทอด",
+    "description": ""
+  },
+  {
+    "id": "rl131",
+    "name": "ปีกไก่ทอดกระเทียม",
+    "price": 120,
+    "category": "เมนูทอด",
+    "description": ""
+  },
+  {
+    "id": "rl132",
+    "name": "ปีกไก่ทอดน้ำปลา",
+    "price": 120,
+    "category": "เมนูทอด",
+    "description": ""
+  },
+  {
+    "id": "rl133",
+    "name": "ปีกไก่ทอดเกลือ",
+    "price": 120,
+    "category": "เมนูทอด",
+    "description": ""
+  },
+  {
+    "id": "rl134",
+    "name": "ไก่ทอดคลุกพริกเกลือ",
+    "price": 159,
+    "category": "เมนูทอด",
+    "description": ""
+  },
+  {
+    "id": "rl135",
+    "name": "หมูสามชั้นทอดน้ำปลา",
+    "price": 139,
+    "category": "เมนูทอด",
+    "description": ""
+  },
+  {
+    "id": "rl136",
+    "name": "หมูสามชั้นทอดกระเทียม",
+    "price": 150,
+    "category": "เมนูทอด",
+    "description": ""
+  },
+  {
+    "id": "rl137",
+    "name": "หมูสามชั้นคั่วพริกเกลือ",
+    "price": 139,
+    "category": "เมนูทอด",
+    "description": ""
+  },
+  {
+    "id": "rl138",
+    "name": "ซี่โครงหมูทอดกระเทียม (ราคา 120)",
+    "price": 120,
+    "category": "เมนูทอด",
+    "description": ""
+  },
+  {
+    "id": "rl139",
+    "name": "หมูทอดน้ำปลา",
+    "price": 120,
+    "category": "เมนูทอด",
+    "description": ""
+  },
+  {
+    "id": "rl140",
+    "name": "หมูทอดเกลือ",
+    "price": 120,
+    "category": "เมนูทอด",
+    "description": ""
+  },
+  {
+    "id": "rl141",
+    "name": "ซี่โครงหมูทอดกระเทียม (ราคา 150)",
+    "price": 150,
+    "category": "เมนูทอด",
+    "description": ""
+  },
+  {
+    "id": "rl142",
+    "name": "ซี่โครงหมูทอดเปรี้ยวหวาน",
+    "price": 150,
+    "category": "เมนูทอด",
+    "description": ""
+  },
+  {
+    "id": "rl143",
+    "name": "ปูนิ่มทอด",
+    "price": 150,
+    "category": "เมนูทอด",
+    "description": ""
+  },
+  {
+    "id": "rl144",
+    "name": "เนื้อแดดเดียวทอด",
+    "price": 159,
+    "category": "เมนูทอด",
+    "description": ""
+  },
+  {
+    "id": "rl145",
+    "name": "ปลาหมึกชุบแป้งทอด",
+    "price": 159,
+    "category": "เมนูทอด",
+    "description": ""
+  },
+  {
+    "id": "rl146",
+    "name": "ซี่โครงหมูหมักทอด",
+    "price": 159,
+    "category": "เมนูทอด",
+    "description": ""
+  },
+  {
+    "id": "rl147",
+    "name": "ไก่ทอดสไตล์เวียดนาม",
+    "price": 100,
+    "category": "เมนูทอด",
+    "description": ""
+  },
+  {
+    "id": "rl148",
+    "name": "หมูยอทอดเวียดนาม",
+    "price": 100,
+    "category": "เมนูทอด",
+    "description": ""
+  },
+  {
+    "id": "rl149",
+    "name": "เฟรนช์ฟรายส์",
+    "price": 80,
+    "category": "ของทานเล่น",
+    "description": ""
+  },
+  {
+    "id": "rl150",
+    "name": "นักเก็ตไก่",
+    "price": 80,
+    "category": "ของทานเล่น",
+    "description": ""
+  },
+  {
+    "id": "rl151",
+    "name": "ถั่วลิสงทอด",
+    "price": 80,
+    "category": "ของทานเล่น",
+    "description": ""
+  },
+  {
+    "id": "rl152",
+    "name": "เม็ดมะม่วงหิมพานต์",
+    "price": 100,
+    "category": "ของทานเล่น",
+    "description": ""
+  },
+  {
+    "id": "rl153",
+    "name": "เกี๊ยวทอด",
+    "price": 100,
+    "category": "ของทานเล่น",
+    "description": ""
+  },
+  {
+    "id": "rl154",
+    "name": "ปอเปี๊ยะทอด (กุ้ง / ไก่ / ผัก)",
+    "price": 149,
+    "category": "ของทานเล่น",
+    "description": ""
+  }
 ];
 const memoryOrders = [];
 const sessions = new Set();
@@ -51,6 +1122,7 @@ function cleanOrder(input) {
     const product = menu.find(m => m.id === item.id);
     const qty = Number(item.qty);
     if (!product || !Number.isInteger(qty) || qty < 1 || qty > 20) throw new Error("รายการอาหารไม่ถูกต้อง");
+    if (product.price == null) throw new Error("此菜品价格需先向店员确认");
     return { id: product.id, name: product.name, price: product.price, qty };
   });
   const note = String(input.note || "").trim().slice(0, 300);
