@@ -1158,6 +1158,7 @@ async function initDb() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )
   `);
+  await pool.query("CREATE TABLE IF NOT EXISTS order_audit (id BIGSERIAL PRIMARY KEY, order_id BIGINT NOT NULL, action TEXT NOT NULL, actor TEXT NOT NULL DEFAULT 'admin', snapshot JSONB, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())");
 }
 function cleanOrder(input) {
   const table = Number(input.table);
@@ -1271,6 +1272,57 @@ app.patch("/api/admin/orders/:id", requireAdmin, async (req, res) => {
   io.emit("orders:update", await allOrders());
   res.json({ ok: true });
 });
+
+app.patch("/api/admin/orders/:id/edit", requireAdmin, async (req, res) => {
+  try {
+    const table = Number(req.body.table);
+    const note = String(req.body.note || "").trim().slice(0, 300);
+    const incoming = req.body.items;
+    if (!Number.isInteger(table) || table < 1 || table > 20) return res.status(400).json({ error: "หมายเลขโต๊ะต้องอยู่ระหว่าง 1–20" });
+    if (!Array.isArray(incoming) || incoming.length < 1 || incoming.length > 30) return res.status(400).json({ error: "ออเดอร์ต้องมีอาหารอย่างน้อย 1 รายการ" });
+    const items = incoming.map(item => {
+      const name = String(item.name || "").trim().slice(0, 120);
+      const option = String(item.option || "").trim().slice(0, 120);
+      const qty = Number(item.qty);
+      const price = item.price === "" || item.price === null || item.price === undefined ? null : Number(item.price);
+      if (!name || !Number.isInteger(qty) || qty < 1 || qty > 99 || (price !== null && (!Number.isFinite(price) || price < 0 || price > 1000000))) throw new Error("กรุณาตรวจสอบชื่ออาหาร จำนวน และราคา");
+      return { id: String(item.id || ""), name, option, qty, price, pricePending: price === null };
+    });
+    if (pool) {
+      const found = await pool.query("SELECT id, table_no AS table, items, note, status, created_at FROM orders WHERE id=$1", [req.params.id]);
+      if (!found.rowCount) return res.status(404).json({ error: "ไม่พบออเดอร์" });
+      await pool.query("INSERT INTO order_audit (order_id, action, snapshot) VALUES ($1, 'edit', $2)", [req.params.id, JSON.stringify(found.rows[0])]);
+      await pool.query("UPDATE orders SET table_no=$1, items=$2, note=$3 WHERE id=$4", [table, JSON.stringify(items), note, req.params.id]);
+    } else {
+      const order = memoryOrders.find(o => String(o.id) === String(req.params.id));
+      if (!order) return res.status(404).json({ error: "ไม่พบออเดอร์" });
+      order.table = table; order.items = items; order.note = note;
+    }
+    io.emit("orders:update", await allOrders());
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(400).json({ error: err.message || "แก้ไขออเดอร์ไม่สำเร็จ" });
+  }
+});
+app.delete("/api/admin/orders/:id", requireAdmin, async (req, res) => {
+  try {
+    if (pool) {
+      const found = await pool.query("SELECT id, table_no AS table, items, note, status, created_at FROM orders WHERE id=$1", [req.params.id]);
+      if (!found.rowCount) return res.status(404).json({ error: "ไม่พบออเดอร์" });
+      await pool.query("INSERT INTO order_audit (order_id, action, snapshot) VALUES ($1, 'delete', $2)", [req.params.id, JSON.stringify(found.rows[0])]);
+      await pool.query("DELETE FROM orders WHERE id=$1", [req.params.id]);
+    } else {
+      const index = memoryOrders.findIndex(o => String(o.id) === String(req.params.id));
+      if (index < 0) return res.status(404).json({ error: "ไม่พบออเดอร์" });
+      memoryOrders.splice(index, 1);
+    }
+    io.emit("orders:update", await allOrders());
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: "ลบออเดอร์ไม่สำเร็จ" });
+  }
+});
+
 app.get("/admin", (req, res) => res.sendFile(path.join(__dirname, "public", "admin.html")));
 io.on("connection", socket => {
   socket.on("admin:watch", async token => {
